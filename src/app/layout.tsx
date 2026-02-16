@@ -74,6 +74,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <div className="film-grain" />
         <ThemeProvider>
           <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
             <Header />

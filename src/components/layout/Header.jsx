@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme } from './ThemeProvider';
 import { motion } from 'framer-motion';
+import { cn } from '@/lib/utils';
 
 export default function Header() {
     const { theme } = useTheme();
@@ -26,67 +27,40 @@ export default function Header() {
             initial={{ y: -100 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
-            style={{
-                position: 'fixed',
-                top: 0,
-                left: 0,
-                right: 0,
-                height: 'var(--header-height)',
-                backgroundColor: theme === 'lifestyle'
-                    ? 'rgba(250, 247, 242, 0.95)'
-                    : 'rgba(10, 10, 10, 0.95)',
-                backdropFilter: 'blur(10px)',
-                zIndex: 1000,
-                borderBottom: '1px solid var(--color-border)',
-            }}
+            className={cn(
+                "fixed top-0 left-0 right-0 h-[var(--header-height)] z-[1000] border-b border-[var(--color-border)] backdrop-blur-md transition-colors duration-300",
+                theme === 'lifestyle' ? "bg-[#faf7f2]/95 text-[#2d2d2d]" : "bg-[#0a0a0a]/95 text-white"
+            )}
         >
-            <div className="container" style={{
-                height: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-            }}>
+            <div className="container h-full flex items-center justify-between">
                 {/* Logo */}
-                <Link href="/" style={{
-                    fontFamily: 'var(--font-signature)',
-                    fontSize: '1.75rem',
-                    fontWeight: 400,
-                    letterSpacing: '0.02em',
-                }}>
+                <Link href="/" className="font-[family-name:var(--font-signature)] text-3xl font-normal tracking-wide hover:text-[var(--color-accent)] transition-colors">
                     Juvane Moonsami
                 </Link>
 
                 {/* Navigation */}
-                <nav style={{ display: 'flex', gap: '2rem' }}>
+                <nav className="flex gap-8 items-center">
                     {navItems.map((item) => (
                         <Link
                             key={item.path}
                             href={item.path}
-                            style={{
-                                fontSize: '0.875rem',
-                                fontWeight: 500,
-                                letterSpacing: '0.05em',
-                                textTransform: 'uppercase',
-                                color: isActive(item.path) ? 'var(--color-accent)' : 'var(--color-text)',
-                                position: 'relative',
-                            }}
+                            className={cn(
+                                "text-[10px] font-medium tracking-[0.2em] uppercase relative group transition-colors",
+                                isActive(item.path) ? "text-[var(--color-accent)]" : "text-[var(--color-text-muted)] hover:text-white"
+                            )}
                         >
                             {item.label}
                             {isActive(item.path) && (
                                 <motion.span
                                     layoutId="underline"
-                                    style={{
-                                        position: 'absolute',
-                                        bottom: '-4px',
-                                        left: 0,
-                                        right: 0,
-                                        height: '2px',
-                                        backgroundColor: 'var(--color-accent)',
-                                    }}
+                                    className="absolute -bottom-1 left-0 right-0 h-[1px] bg-[var(--color-accent)]"
                                 />
                             )}
+                            <span className="absolute -bottom-1 left-0 right-0 h-[1px] bg-[var(--color-accent)] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
                         </Link>
                     ))}
+
+                    {/* Minimalist Theme Toggle could go here */}
                 </nav>
             </div>
         </motion.header>

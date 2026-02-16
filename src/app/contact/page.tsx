@@ -1,6 +1,7 @@
 "use client";
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 
 export default function Contact() {
     const [formData, setFormData] = useState({
@@ -47,91 +48,46 @@ export default function Contact() {
         }
     };
 
-    const inputStyles = {
-        width: '100%',
-        padding: '1rem',
-        fontSize: '1rem',
-        fontFamily: 'inherit',
-        backgroundColor: 'var(--color-bg-card)',
-        border: '1px solid var(--color-border)',
-        color: 'var(--color-text)',
-        outline: 'none',
-        transition: 'border-color 0.2s ease',
-    };
-
-    const labelStyles = {
-        display: 'block',
-        fontSize: '0.75rem',
-        textTransform: 'uppercase',
-        letterSpacing: '0.1em',
-        marginBottom: '0.5rem',
-        color: 'var(--color-text-muted)',
-    };
-
     return (
-        <>
+        <div className="bg-[var(--color-bg)] min-h-screen text-[var(--color-text)]">
             {/* Hero Section */}
-            <section style={{
-                paddingTop: 'calc(var(--header-height) + 4rem)',
-                paddingBottom: '4rem',
-                textAlign: 'center',
-            }}>
+            <section className="pt-40 pb-20 text-center">
                 <div className="container">
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
+                        transition={{ duration: 0.8 }}
                     >
-                        <h1 style={{
-                            fontSize: 'clamp(2rem, 5vw, 3rem)',
-                            marginBottom: '1rem',
-                        }}>
-                            Let's Work Together
+                        <h1 className="text-5xl md:text-7xl font-light tracking-tight font-[family-name:var(--font-playfair)] mb-6">
+                            Start a Conversation
                         </h1>
-                        <p style={{
-                            fontSize: '1.125rem',
-                            color: 'var(--color-text-muted)',
-                            maxWidth: '500px',
-                            margin: '0 auto',
-                        }}>
-                            Ready to bring your vision to life? Get in touch to discuss your project.
+                        <div className="w-12 h-[1px] bg-[var(--color-accent)] mx-auto mb-8" />
+                        <p className="text-[var(--color-text-muted)] text-lg max-w-xl mx-auto font-light leading-relaxed tracking-wider">
+                            Ready to bring your vision to life? Fill out the form below or reach out directly.
                         </p>
                     </motion.div>
                 </div>
             </section>
 
             {/* Contact Form Section */}
-            <section className="section" style={{ paddingTop: 0 }}>
-                <div className="container" style={{ maxWidth: '700px' }}>
+            <section className="pb-32">
+                <div className="container max-w-3xl">
                     {submitted ? (
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
-                            style={{
-                                textAlign: 'center',
-                                padding: '4rem 2rem',
-                                backgroundColor: 'var(--color-bg-card)',
-                                border: '1px solid var(--color-border)',
-                            }}
+                            className="text-center py-20 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-sm shadow-2xl"
                         >
-                            <div style={{
-                                width: '60px',
-                                height: '60px',
-                                margin: '0 auto 1.5rem',
-                                borderRadius: '50%',
-                                backgroundColor: 'var(--color-accent)',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                color: '#0a0a0a',
-                                fontSize: '1.5rem',
-                            }}>
+                            <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-[var(--color-accent)] flex items-center justify-center text-black text-2xl font-bold">
                                 ✓
                             </div>
-                            <h2 style={{ marginBottom: '0.5rem' }}>Message Sent</h2>
-                            <p style={{ color: 'var(--color-text-muted)' }}>
+                            <h2 className="text-3xl font-light font-[family-name:var(--font-playfair)] mb-2">Message Sent</h2>
+                            <p className="text-[var(--color-text-muted)]">
                                 Thank you for reaching out. I'll get back to you within 24-48 hours.
                             </p>
+                            <Link href="/" className="mt-8 inline-block text-[10px] tracking-[0.3em] uppercase border-b border-[var(--color-accent)] pb-1 hover:text-[var(--color-accent)] transition-colors">
+                                Return Home
+                            </Link>
                         </motion.div>
                     ) : (
                         <motion.form
@@ -139,21 +95,11 @@ export default function Contact() {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.2 }}
                             onSubmit={handleSubmit}
-                            style={{
-                                display: 'flex',
-                                flexDirection: 'column',
-                                gap: '1.5rem',
-                            }}
+                            className="space-y-8 bg-[var(--color-bg-secondary)] p-8 md:p-12 border border-[var(--color-border)] shadow-2xl"
                         >
-                            <div style={{
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-                                gap: '1.5rem',
-                            }}>
-                                <div>
-                                    <label htmlFor="name" style={labelStyles}>
-                                        Your Name
-                                    </label>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div className="space-y-2">
+                                    <label htmlFor="name" className="text-[10px] uppercase tracking-[0.2em] text-[var(--color-text-muted)]">Your Name</label>
                                     <input
                                         type="text"
                                         id="name"
@@ -161,14 +107,12 @@ export default function Contact() {
                                         value={formData.name}
                                         onChange={handleChange}
                                         required
-                                        placeholder="John Smith"
-                                        style={inputStyles}
+                                        placeholder="JOHN SMITH"
+                                        className="w-full bg-[var(--color-bg)] border border-[var(--color-border)] p-4 text-xs tracking-widest outline-none focus:border-[var(--color-accent)] transition-colors uppercase"
                                     />
                                 </div>
-                                <div>
-                                    <label htmlFor="email" style={labelStyles}>
-                                        Email Address
-                                    </label>
+                                <div className="space-y-2">
+                                    <label htmlFor="email" className="text-[10px] uppercase tracking-[0.2em] text-[var(--color-text-muted)]">Email Address</label>
                                     <input
                                         type="email"
                                         id="email"
@@ -176,45 +120,35 @@ export default function Contact() {
                                         value={formData.email}
                                         onChange={handleChange}
                                         required
-                                        placeholder="john@company.com"
-                                        style={inputStyles}
+                                        placeholder="JOHN@EMAIL.COM"
+                                        className="w-full bg-[var(--color-bg)] border border-[var(--color-border)] p-4 text-xs tracking-widest outline-none focus:border-[var(--color-accent)] transition-colors uppercase"
                                     />
                                 </div>
                             </div>
 
-                            <div>
-                                <label htmlFor="projectType" style={labelStyles}>
-                                    Project Type
-                                </label>
-                                <select
-                                    id="projectType"
-                                    name="projectType"
-                                    value={formData.projectType}
-                                    onChange={handleChange}
-                                    required
-                                    style={{
-                                        ...inputStyles,
-                                        cursor: 'pointer',
-                                        appearance: 'none',
-                                        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23a0a0a0' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E")`,
-                                        backgroundRepeat: 'no-repeat',
-                                        backgroundPosition: 'right 1rem center',
-                                    }}
-                                >
-                                    <option value="">Select a project type</option>
-                                    <option value="commercial">Commercial / Advertising</option>
-                                    <option value="editorial">Editorial / Fashion</option>
-                                    <option value="engagement">Engagement / Couples</option>
-                                    <option value="wedding">Wedding</option>
-                                    <option value="portrait">Portrait / Headshots</option>
-                                    <option value="other">Other</option>
-                                </select>
+                            <div className="space-y-2">
+                                <label htmlFor="projectType" className="text-[10px] uppercase tracking-[0.2em] text-[var(--color-text-muted)]">Project Type</label>
+                                <div className="relative">
+                                    <select
+                                        id="projectType"
+                                        name="projectType"
+                                        value={formData.projectType}
+                                        onChange={handleChange}
+                                        required
+                                        className="w-full bg-[var(--color-bg)] border border-[var(--color-border)] p-4 text-xs tracking-widest outline-none focus:border-[var(--color-accent)] transition-colors appearance-none cursor-pointer uppercase"
+                                    >
+                                        <option value="">SELECT A PROJECT TYPE</option>
+                                        <option value="commercial">COMMERCIAL / ADVERTISING</option>
+                                        <option value="editorial">EDITORIAL / FASHION</option>
+                                        <option value="lifestyle">LIFESTYLE</option>
+                                        <option value="other">OTHER</option>
+                                    </select>
+                                    <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[var(--color-text-muted)]">↓</div>
+                                </div>
                             </div>
 
-                            <div>
-                                <label htmlFor="message" style={labelStyles}>
-                                    Tell Me About Your Project
-                                </label>
+                            <div className="space-y-2">
+                                <label htmlFor="message" className="text-[10px] uppercase tracking-[0.2em] text-[var(--color-text-muted)]">Project Details</label>
                                 <textarea
                                     id="message"
                                     name="message"
@@ -222,79 +156,49 @@ export default function Contact() {
                                     onChange={handleChange}
                                     required
                                     rows={6}
-                                    placeholder="Describe your project, timeline, and any specific requirements..."
-                                    style={{
-                                        ...inputStyles,
-                                        resize: 'vertical',
-                                        minHeight: '150px',
-                                    }}
+                                    placeholder="TELL ME ABOUT YOUR PROJECT, TIMELINE, AND VISION..."
+                                    className="w-full bg-[var(--color-bg)] border border-[var(--color-border)] p-4 text-xs tracking-widest outline-none focus:border-[var(--color-accent)] transition-colors resize-none uppercase"
                                 />
                             </div>
 
                             <button
                                 type="submit"
                                 disabled={isSubmitting}
-                                className="btn btn-primary"
-                                style={{
-                                    width: '100%',
-                                    opacity: isSubmitting ? 0.7 : 1,
-                                    cursor: isSubmitting ? 'wait' : 'pointer',
-                                }}
+                                className="w-full btn btn-primary py-5 text-[10px] tracking-[0.4em] uppercase disabled:opacity-50 group relative overflow-hidden"
                             >
-                                {isSubmitting ? 'Sending...' : 'Send Message'}
+                                <span className="relative z-10">{isSubmitting ? 'SENDING...' : 'SEND MESSAGE'}</span>
+                                <div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
                             </button>
                         </motion.form>
                     )}
 
-                    {/* Alternative Contact */}
+                    {/* Contact Info Footer */}
                     <motion.div
                         initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.6, delay: 0.4 }}
-                        style={{
-                            marginTop: '3rem',
-                            textAlign: 'center',
-                            paddingTop: '3rem',
-                            borderTop: '1px solid var(--color-border)',
-                        }}
+                        whileInView={{ opacity: 1 }}
+                        transition={{ delay: 0.4 }}
+                        viewport={{ once: true }}
+                        className="mt-20 pt-12 border-t border-[var(--color-border)] grid grid-cols-1 md:grid-cols-2 gap-12 text-center md:text-left"
                     >
-                        <p style={{
-                            color: 'var(--color-text-muted)',
-                            marginBottom: '0.5rem',
-                        }}>
-                            Prefer email directly?
-                        </p>
-                        <a
-                            href="mailto:jm@moreromedia.co.za"
-                            style={{
-                                color: 'var(--color-accent)',
-                                fontSize: '1.125rem',
-                            }}
-                        >
-                            jm@moreromedia.co.za
-                        </a>
-                    </motion.div>
-
-                    {/* PDF Download */}
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.6, delay: 0.5 }}
-                        style={{
-                            marginTop: '2rem',
-                            textAlign: 'center',
-                        }}
-                    >
-                        <a
-                            href="/downloads/juvane-portfolio-2026.pdf"
-                            download
-                            className="btn btn-outline"
-                        >
-                            Download Portfolio (PDF)
-                        </a>
+                        <div>
+                            <span className="text-[var(--color-accent)] text-[10px] tracking-[0.4em] uppercase block mb-4">Direct</span>
+                            <a href="mailto:jm@moreromedia.co.za" className="text-xl font-light hover:text-[var(--color-accent)] transition-colors">
+                                jm@moreromedia.co.za
+                            </a>
+                        </div>
+                        <div>
+                            <span className="text-[var(--color-accent)] text-[10px] tracking-[0.4em] uppercase block mb-4">Download</span>
+                            <a
+                                href="/downloads/juvane-portfolio-2026.pdf"
+                                download
+                                className="text-[10px] tracking-[0.3em] uppercase border-b border-[var(--color-border)] pb-1 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-all"
+                            >
+                                Rate Card (PDF)
+                            </a>
+                        </div>
                     </motion.div>
                 </div>
             </section>
-        </>
+        </div>
     );
 }

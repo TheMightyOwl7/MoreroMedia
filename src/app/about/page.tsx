@@ -2,8 +2,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import Link from 'next/link';
 
-// Using available Juvane images from public/images/juvane/
 const aboutImages = {
     hero: '/images/juvane/JM_Camera.jpg',
     humble: '/images/juvane/JM_Humblebeginnings.jpg',
@@ -19,20 +19,10 @@ const aboutImages = {
 
 export default function About() {
     return (
-        <>
-            {/* Hero Section */}
-            <section style={{
-                height: '80vh',
-                minHeight: '600px',
-                position: 'relative',
-                display: 'flex',
-                alignItems: 'flex-end',
-            }}>
-                <div style={{
-                    position: 'absolute',
-                    inset: 0,
-                    zIndex: -1,
-                }}>
+        <div className="bg-[var(--color-bg)] text-[var(--color-text)]">
+            {/* Hero Section - Immersive */}
+            <section className="relative h-[80vh] min-h-[600px] flex items-end overflow-hidden">
+                <div className="absolute inset-0 z-0">
                     <Image
                         src={aboutImages.hero}
                         alt="Juvane Moonsami"
@@ -40,325 +30,160 @@ export default function About() {
                         priority
                         className="object-cover"
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-bg)] via-[var(--color-bg)]/40 to-transparent" />
                 </div>
-                <div style={{
-                    position: 'absolute',
-                    inset: 0,
-                    background: 'linear-gradient(to top, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.3) 50%, transparent 100%)',
-                    zIndex: 0,
-                }} />
 
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8 }}
-                    className="container"
-                    style={{
-                        position: 'relative',
-                        paddingBottom: '4rem',
-                    }}
-                >
-                    <h1 style={{
-                        fontFamily: 'var(--font-signature)',
-                        fontSize: 'clamp(3.5rem, 10vw, 6rem)',
-                        fontWeight: 400,
-                        marginBottom: '1rem',
-                        maxWidth: '600px',
-                    }}>
-                        Juvane Moonsami
-                    </h1>
-                    <p style={{
-                        fontSize: '1.25rem',
-                        color: 'var(--color-text-muted)',
-                        maxWidth: '500px',
-                    }}>
-                        The story behind the lens
-                    </p>
-                </motion.div>
+                <div className="container relative z-10 pb-20">
+                    <motion.div
+                        initial={{ opacity: 0, y: 40 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 1, ease: "easeOut" }}
+                    >
+                        <h1 className="font-[family-name:var(--font-signature)] text-[clamp(4rem,12vw,8rem)] font-normal leading-none mb-4">
+                            Juvane Moonsami
+                        </h1>
+                        <p className="text-xl md:text-2xl text-[var(--color-text-muted)] font-light tracking-[0.2em] uppercase">
+                            Vision Behind the Lens
+                        </p>
+                    </motion.div>
+                </div>
             </section>
 
-            {/* The Journey Section */}
-            <section className="section">
+            {/* Content Body - Asymmetric Editorial */}
+            <section className="py-32 overflow-hidden">
                 <div className="container">
-                    <div style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                        gap: '4rem',
-                        alignItems: 'center',
-                    }}>
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
                         <motion.div
-                            initial={{ opacity: 0, x: -30 }}
+                            initial={{ opacity: 0, x: -50 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.6 }}
+                            transition={{ duration: 0.8 }}
+                            className="lg:col-span-6 relative group"
                         >
+                            <div className="absolute -inset-4 border border-[var(--color-accent)] opacity-20 group-hover:opacity-40 transition-opacity duration-700 pointer-events-none" />
                             <Image
                                 src={aboutImages.humble}
                                 alt="Where it all started"
                                 width={800}
-                                height={600}
-                                style={{
-                                    width: '100%',
-                                    height: 'auto',
-                                    boxShadow: '0 20px 60px rgba(0,0,0,0.4)',
-                                }}
+                                height={1000}
+                                className="w-full h-auto grayscale hover:grayscale-0 transition-all duration-1000 shadow-2xl"
                             />
                         </motion.div>
 
                         <motion.div
-                            initial={{ opacity: 0, x: 30 }}
+                            initial={{ opacity: 0, x: 50 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.6, delay: 0.2 }}
+                            transition={{ duration: 0.8, delay: 0.2 }}
+                            className="lg:col-span-5 lg:col-start-8"
                         >
-                            <span style={{
-                                display: 'block',
-                                fontSize: '0.75rem',
-                                textTransform: 'uppercase',
-                                letterSpacing: '0.2em',
-                                color: 'var(--color-accent)',
-                                marginBottom: '1rem',
-                            }}>
-                                The Beginning
-                            </span>
-                            <h2 style={{
-                                fontSize: '2rem',
-                                marginBottom: '1.5rem',
-                            }}>
-                                Humble Beginnings
-                            </h2>
-                            <p style={{
-                                color: 'var(--color-text-muted)',
-                                lineHeight: 1.9,
-                                marginBottom: '1rem',
-                            }}>
-                                Every master was once a beginner. My journey into photography
-                                started with a borrowed camera and an insatiable curiosity for
-                                capturing moments that tell stories without words.
-                            </p>
-                            <p style={{
-                                color: 'var(--color-text-muted)',
-                                lineHeight: 1.9,
-                            }}>
-                                What began as a passion quickly evolved into a calling—a
-                                relentless pursuit of visual excellence that has taken me
-                                from intimate portrait sessions to large-scale commercial
-                                productions for South Africa's most recognized brands.
-                            </p>
+                            <span className="text-[var(--color-accent)] text-[10px] tracking-[0.4em] uppercase block mb-4">The Origin</span>
+                            <h2 className="text-4xl md:text-5xl font-light mb-8 font-[family-name:var(--font-playfair)]">Humble Beginning</h2>
+                            <div className="space-y-6 text-[var(--color-text-muted)] text-lg font-light leading-relaxed">
+                                <p>Every master was once a beginner. My journey into photography started with a borrowed camera and an insatiable curiosity for capturing moments that tell stories without words.</p>
+                                <p>What began as a passion quickly evolved into a calling—a relentless pursuit of visual excellence that has taken me from intimate portrait sessions to large-scale commercial productions.</p>
+                            </div>
                         </motion.div>
                     </div>
                 </div>
             </section>
 
-            {/* Philosophy Section */}
-            <section className="section bg-secondary">
-                <div className="container">
-                    <div style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                        gap: '4rem',
-                        alignItems: 'center',
-                    }}>
+            {/* Philosophy Section - Dark Contrast */}
+            <section className="py-32 bg-[var(--color-bg-secondary)] border-y border-[var(--color-border)]">
+                <div className="container px-6 md:px-12">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
                         <motion.div
-                            initial={{ opacity: 0, x: -30 }}
-                            whileInView={{ opacity: 1, x: 0 }}
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.6 }}
-                            style={{ order: 1 }}
+                            transition={{ duration: 0.8 }}
+                            className="lg:col-span-5 order-2 lg:order-1"
                         >
-                            <span style={{
-                                display: 'block',
-                                fontSize: '0.75rem',
-                                textTransform: 'uppercase',
-                                letterSpacing: '0.2em',
-                                color: 'var(--color-accent)',
-                                marginBottom: '1rem',
-                            }}>
-                                The Approach
-                            </span>
-                            <h2 style={{
-                                fontSize: '2rem',
-                                marginBottom: '1.5rem',
-                            }}>
-                                Crafting Visual Stories
-                            </h2>
-                            <p style={{
-                                color: 'var(--color-text-muted)',
-                                lineHeight: 1.9,
-                                marginBottom: '1rem',
-                            }}>
-                                Photography is not just about capturing light—it's about
-                                capturing emotion, energy, and the essence of a moment.
-                                My approach blends technical precision with artistic intuition.
+                            <span className="text-[var(--color-accent)] text-[10px] tracking-[0.4em] uppercase block mb-4">The Philosophy</span>
+                            <h2 className="text-4xl md:text-5xl font-light mb-8 font-[family-name:var(--font-playfair)]">Crafting Emotion</h2>
+                            <p className="text-[var(--color-text-muted)] text-lg font-light leading-relaxed mb-8">
+                                I don't just capture light; I capture energy. My approach blends technical precision with raw, rhythmic intuition. Whether it's high-stakes fashion or silent lifestyle moments, the lens never lies.
                             </p>
-                            <p style={{
-                                color: 'var(--color-text-muted)',
-                                lineHeight: 1.9,
-                            }}>
-                                Whether it's a high-stakes commercial shoot for a major retailer
-                                or an intimate engagement session, the goal remains the same:
-                                create images that resonate, inspire, and endure.
-                            </p>
+                            <div className="grid grid-cols-2 gap-8 pt-8 border-t border-[var(--color-border)]">
+                                <div>
+                                    <h4 className="text-white text-xs tracking-widest uppercase mb-2">Technique</h4>
+                                    <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-tighter">Precision • Lighting • Balance</p>
+                                </div>
+                                <div>
+                                    <h4 className="text-white text-xs tracking-widest uppercase mb-2">Soul</h4>
+                                    <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-tighter">Connection • Pacing • Truth</p>
+                                </div>
+                            </div>
                         </motion.div>
 
                         <motion.div
-                            initial={{ opacity: 0, x: 30 }}
-                            whileInView={{ opacity: 1, x: 0 }}
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.6, delay: 0.2 }}
-                            style={{ order: 2 }}
+                            transition={{ duration: 1 }}
+                            className="lg:col-span-6 lg:col-start-7 order-1 lg:order-2"
                         >
-                            <Image
-                                src={aboutImages.working}
-                                alt="Reviewing work"
-                                width={800}
-                                height={600}
-                                style={{
-                                    width: '100%',
-                                    height: 'auto',
-                                    boxShadow: '0 20px 60px rgba(0,0,0,0.4)',
-                                }}
-                            />
+                            <div className="perspective-1000">
+                                <motion.div
+                                    whileHover={{ rotateY: 5, rotateX: -2 }}
+                                    className="relative aspect-square"
+                                >
+                                    <Image
+                                        src={aboutImages.working}
+                                        alt="The Creative Process"
+                                        fill
+                                        className="object-cover shadow-2xl grayscale hover:grayscale-0 transition-all duration-700"
+                                    />
+                                </motion.div>
+                            </div>
                         </motion.div>
                     </div>
                 </div>
             </section>
 
-            {/* Notable Clients */}
-            <section className="section">
-                <div className="container" style={{ textAlign: 'center' }}>
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                    >
-                        <span style={{
-                            display: 'block',
-                            fontSize: '0.75rem',
-                            textTransform: 'uppercase',
-                            letterSpacing: '0.2em',
-                            color: 'var(--color-accent)',
-                            marginBottom: '1rem',
-                        }}>
-                            Notable Collaborations
-                        </span>
-                        <h2 style={{
-                            fontSize: '2rem',
-                            marginBottom: '1.5rem',
-                        }}>
-                            Trusted by Leading Brands
-                        </h2>
-                        <p style={{
-                            color: 'var(--color-text-muted)',
-                            maxWidth: '600px',
-                            margin: '0 auto 3rem',
-                            lineHeight: 1.8,
-                        }}>
-                            Over the years, I've had the privilege of working with
-                            some of South Africa's most prestigious brands, delivering
-                            compelling visual content that drives engagement and sales.
-                        </p>
-                    </motion.div>
-
-                    {/* Placeholder for client logos */}
-                    <div style={{
-                        display: 'flex',
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                        gap: '3rem',
-                        flexWrap: 'wrap',
-                        opacity: 0.5,
-                    }}>
-                        {['Woolworths', 'Edgars', 'Foschini', 'Truworths'].map((brand) => (
-                            <span
-                                key={brand}
-                                style={{
-                                    fontSize: '1.25rem',
-                                    fontWeight: 600,
-                                    color: 'var(--color-text-muted)',
-                                    letterSpacing: '0.1em',
-                                }}
-                            >
-                                {brand}
-                            </span>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* Personality Grid */}
-            <section className="section bg-secondary">
+            {/* Personality Grid - Rhythmic */}
+            <section className="py-32">
                 <div className="container">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                        style={{ textAlign: 'center', marginBottom: '3rem' }}
-                    >
-                        <h2 style={{ fontSize: '2rem' }}>
-                            Behind the Camera
-                        </h2>
-                    </motion.div>
+                    <div className="flex flex-col items-center mb-16 space-y-4">
+                        <h2 className="text-4xl font-light font-[family-name:var(--font-playfair)]">Behind the Lens</h2>
+                        <div className="w-12 h-[1px] bg-[var(--color-accent)]" />
+                    </div>
 
-                    <div style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(4, 1fr)',
-                        gap: '1rem',
-                    }}>
-                        {aboutImages.personality.map((img, index) => (
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        {aboutImages.personality.map((img, idx) => (
                             <motion.div
-                                key={index}
+                                key={idx}
                                 initial={{ opacity: 0, scale: 0.9 }}
                                 whileInView={{ opacity: 1, scale: 1 }}
+                                transition={{ duration: 0.6, delay: idx * 0.1 }}
                                 viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: index * 0.1 }}
-                                className="image-overlay"
-                                style={{ aspectRatio: '1' }}
+                                className="relative aspect-[3/4] overflow-hidden group"
                             >
                                 <Image
                                     src={img}
-                                    alt={`Juvane ${index + 1}`}
+                                    alt={`Personality Shot ${idx + 1}`}
                                     fill
-                                    className="object-cover"
+                                    className="object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0"
                                 />
+                                <div className="absolute inset-0 bg-[var(--color-accent)]/10 opacity-0 group-hover:opacity-100 transition-opacity" />
                             </motion.div>
                         ))}
                     </div>
                 </div>
             </section>
 
-            {/* CTA Section */}
-            <section className="section" style={{ textAlign: 'center' }}>
-                <div className="container" style={{ maxWidth: '600px' }}>
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                    >
-                        <h2 style={{
-                            fontSize: '2.5rem',
-                            marginBottom: '1rem',
-                        }}>
-                            Let's Create Together
-                        </h2>
-                        <p style={{
-                            color: 'var(--color-text-muted)',
-                            marginBottom: '2rem',
-                            lineHeight: 1.8,
-                        }}>
-                            Have a project in mind? Whether it's a commercial campaign,
-                            editorial shoot, or personal portrait session, I'd love to
-                            hear about it.
-                        </p>
-                        <a href="/contact" className="btn btn-primary">
-                            Get in Touch
-                        </a>
-                    </motion.div>
+            {/* Final CTA */}
+            <section className="py-24 bg-[var(--color-bg-secondary)] border-t border-[var(--color-border)] text-center">
+                <div className="container max-w-2xl px-6">
+                    <h2 className="text-4xl md:text-5xl font-light mb-8 font-[family-name:var(--font-playfair)]">Let's work together.</h2>
+                    <p className="text-[var(--color-text-muted)] text-lg font-light mb-12">
+                        I'm always looking for new stories to tell. Ready to start yours?
+                    </p>
+                    <Link href="/contact" className="btn btn-primary px-12 py-4">
+                        Get In Touch
+                    </Link>
                 </div>
             </section>
-        </>
+        </div>
     );
 }
